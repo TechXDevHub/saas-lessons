@@ -103,3 +103,8 @@ nav:
 
   - 01 導入:
       - "#1 業務知識とパッケージ導入": 01_introduction/01_Business_and_Implementation.md
+
+  - 02 SAP:
+      - "#2 SAPの全体像とモジュール": 02_sap/01_SAP_Overview.md
+      - "#3 FI・CO": 02_sap/02_FI_CO.md
+      - "#4 SD・MM": 02_sap/03_SD_MM.md

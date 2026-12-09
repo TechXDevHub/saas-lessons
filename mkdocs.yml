@@ -108,6 +108,9 @@ nav:
       - "#2 SAPの全体像とモジュール": 02_sap/01_SAP_Overview.md
       - "#3 FI・CO": 02_sap/02_FI_CO.md
       - "#4 SD・MM": 02_sap/03_SD_MM.md
+      - "#5 ABAP基礎": 02_sap/04_ABAP_Basics.md
+      - "#6 ABAP実践": 02_sap/05_ABAP_Practice.md
+      - "#7 S/4HANA移行・テスト・Fiori": 02_sap/06_S4HANA_Migration_Fiori.md
 
   - 03 Salesforce:
       - "#8 管理者機能・Flow": 03_salesforce/01_Admin_Objects_Flow.md
@@ -124,3 +127,8 @@ nav:
       - "#15 共通基盤と開発の全体像": 05_intra-mart/01_Platform_Overview.md
       - "#16 Javaでの画面開発": 05_intra-mart/02_Screen_Development.md
       - "#17 ワークフロー開発": 05_intra-mart/03_Workflow.md
+
+  - 06 kintone:
+      - "#18 アプリ作成と業務の設計": 06_kintone/01_App_Basics.md
+      - "#19 JavaScriptカスタマイズ": 06_kintone/02_JavaScript_Customize.md
+      - "#20 REST API連携": 06_kintone/03_REST_API.md

@@ -108,3 +108,19 @@ nav:
       - "#2 SAPの全体像とモジュール": 02_sap/01_SAP_Overview.md
       - "#3 FI・CO": 02_sap/02_FI_CO.md
       - "#4 SD・MM": 02_sap/03_SD_MM.md
+
+  - 03 Salesforce:
+      - "#8 管理者機能・Flow": 03_salesforce/01_Admin_Objects_Flow.md
+      - "#9 Apex・SOQL・テスト": 03_salesforce/02_Apex_SOQL_Testing.md
+      - "#10 Lightning Web Components": 03_salesforce/03_LWC.md
+      - "#11 外部連携とデプロイ": 03_salesforce/04_Integration_and_Deploy.md
+
+  - 04 ServiceNow:
+      - "#12 ITSMの基礎": 04_servicenow/01_ITSM_Basics.md
+      - "#13 Business Rule・Client Script": 04_servicenow/02_BusinessRule_ClientScript.md
+      - "#14 Flow Designer": 04_servicenow/03_Flow_Designer.md
+
+  - 05 intra-mart:
+      - "#15 共通基盤と開発の全体像": 05_intra-mart/01_Platform_Overview.md
+      - "#16 Javaでの画面開発": 05_intra-mart/02_Screen_Development.md
+      - "#17 ワークフロー開発": 05_intra-mart/03_Workflow.md

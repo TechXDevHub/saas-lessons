@@ -319,7 +319,7 @@ flowchart TB
 | 4 | 埼玉の倉庫から文具店に商品を送る |
 | 5 | メーカーへの支払を、毎月末にまとめて振り込む |
 
-<details>
+<details markdown>
 <summary>解答例</summary>
 
 | No | モジュール | 補足 |
@@ -495,7 +495,7 @@ flowchart LR
 | 購買組織 | | | |
 | 購買グループ | | | |
 
-<details>
+<details markdown>
 <summary>解答例</summary>
 
 | 組織単位 | コード | 名前 | 理由 |
@@ -748,7 +748,7 @@ sequenceDiagram
     - (a) サンプル紙工業の購買組織を、サンプル文具の購買組織とまとめて1つにすることはできるか。まとめる場合とまとめない場合の良い点・気をつける点を書く
     - (b) 埼玉物流倉庫と大阪物流倉庫を、1つのプラントの中の2つの保管場所にすることはできるか。2つのプラントにする場合と比べて、何が違うか
 
-<details>
+<details markdown>
 <summary>解答例</summary>
 
 **1. 設計表**
@@ -849,7 +849,7 @@ flowchart TB
 | 15 | （サンプル紙工業）ノートの生産計画を立て、製造指図を作る |
 | 16 | 月次決算で、転記期間を締める |
 
-<details>
+<details markdown>
 <summary>解答例</summary>
 
 | No | モジュール | データの流れ・補足 |

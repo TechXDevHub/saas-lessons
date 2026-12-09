@@ -72,7 +72,7 @@ flowchart LR
 
 TODO
 
-<details>
+<details markdown>
 <summary>解答例</summary>
 
 TODO
@@ -83,7 +83,7 @@ TODO
 
 TODO
 
-<details>
+<details markdown>
 <summary>確認ポイント</summary>
 
 - [ ] TODO

@@ -1,36 +1,31 @@
-# TechXDevHub 研修教材テンプレート
+# SaaS・業務パッケージ開発コース 教材
 
-TechXDevHub の研修コース（GitHub Pages で公開する教材サイト）を作るためのテンプレートです。
+業務知識・SAP・Salesforce・ServiceNow・intra-mart・kintone を **全20回＋総合演習3回** で学ぶ研修教材です。
+教材は **実施順ではなく章（トピック）単位** で管理しており、`docs/` 配下にあります。
+
+**公開サイト:** <https://techxdevhub.github.io/saas-lessons/>
+
+このリポジトリは [lessons-template](https://github.com/TechXDevHub/lessons-template) から作成しています。
 見た目・ビルド・デプロイの設定は [フルスタックエンジニア研修](https://techxdevhub.github.io/engineer-lessons/) と共通です。
-
----
-
-## このテンプレートから新しいコースを作る
-
-1. GitHub でこのリポジトリを開き、**Use this template → Create a new repository** を選ぶ
-   - Owner: `TechXDevHub` / Repository name: `〇〇-lessons` / 公開範囲: Public
-2. 作成したリポジトリを clone し、`TODO` と書かれた箇所を書き換える
-   - `mkdocs.yml` の `site_name` / `site_description` / `site_url` / `repo_url` / `repo_name` / `nav`
-   - `docs/index.md`（研修スケジュール）
-   - この `README.md`（コース用の内容に書き換える）
-3. **Settings → Pages → Build and deployment の Source を「GitHub Actions」に変更する**
-   （既定の「Deploy from a branch」のままだとワークフローが失敗します。この設定はテンプレートから引き継がれないため、リポジトリごとに必要です）
-4. `main` ブランチに push すると、GitHub Actions がサイトをビルドして公開します（所要 1〜2分）
-
-公開URLは `https://techxdevhub.github.io/〇〇-lessons/` になります。
 
 ---
 
 ## リポジトリ構成
 
 ```
-〇〇-lessons/
+saas-lessons/
 ├── docs/                         教材本体（ここが公開されます）
 │   ├── index.md                  研修スケジュール（サイトのトップページ）
 │   ├── stylesheets/extra.css     共通CSS（確認日・参考・ハンズオンの囲み）
-│   └── NN_chapter/               章ごとのフォルダ
-├── templates/
-│   └── lesson_template.md        1回分の教材の雛形（公開されません）
+│   ├── 01_introduction/          導入（#1）
+│   ├── 02_sap/                   SAP（#2〜#7）
+│   ├── 03_salesforce/            Salesforce（#8〜#11）
+│   ├── 04_servicenow/            ServiceNow（#12〜#14）
+│   ├── 05_intra-mart/            intra-mart（#15〜#17）
+│   ├── 06_kintone/               kintone（#18〜#20）
+│   └── 07_integration/           総合演習（#21〜#23）
+├── planning/curriculum.md        詳細カリキュラム（公開されません）
+├── templates/lesson_template.md  1回分の教材の雛形（公開されません）
 ├── mkdocs.yml                    サイト設定（メニュー・テーマ）
 ├── requirements.txt              ビルドに必要なパッケージ
 └── .github/workflows/deploy.yml  push時に自動デプロイする設定
@@ -38,53 +33,55 @@ TechXDevHub の研修コース（GitHub Pages で公開する教材サイト）�
 
 ---
 
-## 教材の書き方
+## 更新のしかた
 
-- **1教材＝1回（1日）**：講義6時間＋課題2時間＝8時間。全20回（平日20日）
-- 新しい回を書くときは `templates/lesson_template.md` をコピーして使う
-- ページを追加したら **`mkdocs.yml` の `nav:` にも1行追加する**
-- 教材どうしのリンクは **ファイルへの相対パス** で書く（例：`[#2](../01_chapter/02_Title.md)`）
+`main` ブランチに push すると、GitHub Actions が自動でサイトをビルドし直して公開します（所要 1〜2分）。
+デプロイの成否は **Actions** タブで確認できます。
 
-### 使える囲み（共通CSS）
+> **リンク切れがあるとデプロイは中止されます**（`mkdocs build --strict`）。
 
-```markdown
-!!! env "使用する環境（確認日：2026-12-09）"
-    無料環境の条件と公式の登録ページへのリンク
+<details>
+<summary>初回のセットアップ（リポジトリ作成時に1回だけ）</summary>
 
-!!! handson "ハンズオン：〇〇を作る"
-    1. 番号付きの手順
+**Settings → Pages → Build and deployment の Source を「GitHub Actions」に変更する**
+（既定の「Deploy from a branch」のままだとワークフローが失敗します）
 
-!!! paid "参考：〇〇（有料の機能）"
-    有料の機能は紹介のみ。ハンズオンには入れない
-```
-
-図は Mermaid で書けます（` ```mermaid ` のコードブロック）。
+</details>
 
 ---
 
 ## ローカルでプレビューする
 
 ```bash
-# 1. 仮想環境を作って有効化する（初回のみ）
 python3 -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
-
-# 2. 必要なパッケージを入れる（初回のみ）
 pip install -r requirements.txt
-
-# 3. プレビューサーバーを起動する
-mkdocs serve
+mkdocs serve                     # → http://127.0.0.1:8000
 ```
 
-http://127.0.0.1:8000 を開きます。Markdownを保存すると自動で再読み込みされます。
-
-### 公開前にリンク切れをチェックする
+公開前のリンク切れチェック：
 
 ```bash
 mkdocs build --strict
 ```
 
-リンク切れや設定ミスがあるとエラーで停止します。GitHub Actions でも同じチェックが走ります。
+---
+
+## 教材を追加・変更するときは
+
+| やりたいこと | 操作 |
+|---|---|
+| 内容を直す | `docs/` 配下の `.md` を編集して push するだけ |
+| **ページを追加する** | `templates/lesson_template.md` をコピーして書き、**`mkdocs.yml` の `nav:` にも1行追加する** |
+| メニューの並び順・名前を変える | `mkdocs.yml` の `nav:` を編集 |
+
+### 書き方のルール
+
+- 日本語で書く。対象は実務経験の浅いエンジニア
+- 使う環境は無料のものだけ。有料の機能は `!!! paid` で紹介するだけにし、ハンズオンに入れない
+- 各章の冒頭に **確認日** と公式の登録ページへのリンクを書く（`!!! env`）
+- 公式ドキュメントの文章・画像を転載しない。手順は自分の言葉で書き、公式ページへのリンクで補う
+- 教材どうしのリンクは **ファイルへの相対パス** で書く
 
 ---
 

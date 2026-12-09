@@ -1,19 +1,17 @@
 # ==========================================================================
-#  MkDocs 設定ファイル（TechXDevHub 研修教材テンプレート）
+#  MkDocs 設定ファイル（SaaS・業務パッケージ開発コース）
 #  ローカルプレビュー : mkdocs serve   → http://127.0.0.1:8000
 #  公開              : main ブランチに push すると GitHub Actions が自動デプロイ
-#
-#  ▼ テンプレートから新しいコースを作ったら、TODO の箇所を書き換える
 # ==========================================================================
 
 # --- サイト情報 ------------------------------------------------------------
-site_name: TODO コース名
-site_description: TODO コースの説明（1行）
+site_name: SaaS・業務パッケージ開発コース
+site_description: 業務知識・SAP・Salesforce・ServiceNow・intra-mart・kintone を全20回＋総合演習3回で学ぶ研修教材
 site_author: itGrow
 
-site_url: https://techxdevhub.github.io/TODO-repo-name/
-repo_url: https://github.com/TechXDevHub/TODO-repo-name
-repo_name: TODO-repo-name
+site_url: https://techxdevhub.github.io/saas-lessons/
+repo_url: https://github.com/TechXDevHub/saas-lessons
+repo_name: saas-lessons
 edit_uri: edit/main/docs/
 
 copyright: © itGrow — 社内研修教材
@@ -102,5 +100,6 @@ validation:
 # --- ナビゲーション（左サイドバー）------------------------------------------
 nav:
   - はじめに（研修スケジュール）: index.md
-  # - 01 章の名前:
-  #     - "#1 回の名前": 01_chapter/01_Lesson_Title.md
+
+  - 01 導入:
+      - "#1 業務知識とパッケージ導入": 01_introduction/01_Business_and_Implementation.md

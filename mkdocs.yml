@@ -132,3 +132,8 @@ nav:
       - "#18 アプリ作成と業務の設計": 06_kintone/01_App_Basics.md
       - "#19 JavaScriptカスタマイズ": 06_kintone/02_JavaScript_Customize.md
       - "#20 REST API連携": 06_kintone/03_REST_API.md
+
+  - 07 総合演習:
+      - "#21 設計と最初の連携": 07_integration/01_Design_and_First_Integration.md
+      - "#22 連携と結合テスト": 07_integration/02_Integration_and_Testing.md
+      - "#23 運用設計・発表・スキルシート": 07_integration/03_Operation_and_SkillSheet.md

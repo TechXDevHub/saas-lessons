@@ -1,0 +1,106 @@
+# ==========================================================================
+#  MkDocs 設定ファイル（TechXDevHub 研修教材テンプレート）
+#  ローカルプレビュー : mkdocs serve   → http://127.0.0.1:8000
+#  公開              : main ブランチに push すると GitHub Actions が自動デプロイ
+#
+#  ▼ テンプレートから新しいコースを作ったら、TODO の箇所を書き換える
+# ==========================================================================
+
+# --- サイト情報 ------------------------------------------------------------
+site_name: TODO コース名
+site_description: TODO コースの説明（1行）
+site_author: itGrow
+
+site_url: https://techxdevhub.github.io/TODO-repo-name/
+repo_url: https://github.com/TechXDevHub/TODO-repo-name
+repo_name: TODO-repo-name
+edit_uri: edit/main/docs/
+
+copyright: © itGrow — 社内研修教材
+
+# --- テーマ（全コース共通。変更するときは全コースそろえる）-----------------
+theme:
+  name: material
+  language: ja
+  features:
+    - navigation.instant       # ページ遷移を高速化
+    - navigation.tracking      # スクロールに合わせてURLを更新
+    - navigation.top           # 「トップへ戻る」ボタン
+    - navigation.footer        # 前後のページへのリンク
+    - toc.follow               # 目次が現在位置に追従
+    - search.suggest           # 検索の入力補完
+    - search.highlight         # 検索語のハイライト
+    - content.code.copy        # コードブロックのコピーボタン
+    - content.tooltips
+  palette:
+    # ライトモード
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/weather-night
+        name: ダークモードに切り替え
+    # ダークモード
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/weather-sunny
+        name: ライトモードに切り替え
+  icon:
+    repo: fontawesome/brands/github
+
+# --- 共通CSS（確認日・参考（有料機能）などの囲み）---------------------------
+extra_css:
+  - stylesheets/extra.css
+
+# --- プラグイン ------------------------------------------------------------
+plugins:
+  - search:
+      lang:
+        - ja
+        - en
+
+# --- Markdown 拡張 ---------------------------------------------------------
+markdown_extensions:
+  - abbr
+  - admonition            # !!! note などの囲み
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html            # <details> の中の Markdown を解釈
+  - tables
+  - toc:
+      permalink: true     # 見出しに ¶ リンクを付ける
+      toc_depth: 3
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.inlinehilite
+  - pymdownx.keys
+  - pymdownx.superfences:   # コードブロックのネスト対応 ＋ Mermaid 図
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+
+# --- リンク検証（build --strict と組み合わせて壊れたリンクを検出）-----------
+validation:
+  omitted_files: info      # nav に入れ忘れたページは通知のみ（ビルドは通す）
+  absolute_links: warn
+  unrecognized_links: warn # リンク切れは警告 → --strict でエラーになる
+  anchors: warn
+
+# --- ナビゲーション（左サイドバー）------------------------------------------
+nav:
+  - はじめに（研修スケジュール）: index.md
+  # - 01 章の名前:
+  #     - "#1 回の名前": 01_chapter/01_Lesson_Title.md

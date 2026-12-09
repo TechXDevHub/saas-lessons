@@ -1,0 +1,4 @@
+# ドキュメントサイトのビルドに必要なパッケージ
+# インストール: pip install -r requirements.txt
+mkdocs>=1.6,<2            # MkDocs 2.0 は Material for MkDocs と互換性がないため 1.x に固定
+mkdocs-material>=9.5,<10

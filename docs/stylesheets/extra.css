@@ -1,0 +1,70 @@
+/* ==========================================================================
+   TechXDevHub 研修教材 共通CSS
+   見た目は Material for MkDocs の標準（indigo）のまま。
+   ここでは教材で繰り返し使う「囲み」だけを追加する。
+   ========================================================================== */
+
+/* --- 環境の確認日・登録ページ（各章・各回の冒頭）-----------------------------
+   使い方:
+     !!! env "無料環境（確認日：2026-12-09）"
+         - 登録ページ: [公式サイト](https://...)
+         - 条件: ...
+*/
+.md-typeset .admonition.env,
+.md-typeset details.env {
+  border-color: #3f51b5;
+}
+.md-typeset .env > .admonition-title,
+.md-typeset .env > summary {
+  background-color: rgba(63, 81, 181, 0.1);
+}
+.md-typeset .env > .admonition-title::before,
+.md-typeset .env > summary::before {
+  background-color: #3f51b5;
+  -webkit-mask-image: var(--md-admonition-icon--info);
+          mask-image: var(--md-admonition-icon--info);
+}
+
+/* --- 参考（有料機能・ライセンスが必要な内容。ハンズオン対象外）-------------
+   使い方:
+     !!! paid "参考：有料の機能"
+         この機能は有料ライセンスが必要なため、紹介のみとします。
+*/
+.md-typeset .admonition.paid,
+.md-typeset details.paid {
+  border-color: #9e9e9e;
+}
+.md-typeset .paid > .admonition-title,
+.md-typeset .paid > summary {
+  background-color: rgba(158, 158, 158, 0.12);
+}
+.md-typeset .paid > .admonition-title::before,
+.md-typeset .paid > summary::before {
+  background-color: #757575;
+  -webkit-mask-image: var(--md-admonition-icon--abstract);
+          mask-image: var(--md-admonition-icon--abstract);
+}
+
+/* --- ハンズオン手順（番号付きの手順を見やすくする）-------------------------
+   使い方:
+     !!! handson "ハンズオン：カスタムオブジェクトを作る"
+         1. ...
+         2. ...
+*/
+.md-typeset .admonition.handson,
+.md-typeset details.handson {
+  border-color: #00897b;
+}
+.md-typeset .handson > .admonition-title,
+.md-typeset .handson > summary {
+  background-color: rgba(0, 137, 123, 0.1);
+}
+.md-typeset .handson > .admonition-title::before,
+.md-typeset .handson > summary::before {
+  background-color: #00897b;
+  -webkit-mask-image: var(--md-admonition-icon--example);
+          mask-image: var(--md-admonition-icon--example);
+}
+.md-typeset .handson ol > li {
+  margin-bottom: 0.4em;
+}
